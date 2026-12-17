@@ -1,0 +1,56 @@
+name: symformer_4l_gqa_rope_mhc
+model:
+  d_model: 256
+  n_layers: 4
+  max_seq_len: 32
+  pos_encoding: rope
+  tie_word_embeddings: true
+  residual:
+    kind: mhc
+    num_streams: 4
+    sinkhorn_iters: 20
+    dynamic: true
+  default_layer:
+    norm: rmsnorm
+    attention:
+      kind: gqa
+      n_heads: 8
+      n_kv_heads: 2
+      ov_mode: standard
+    mlp:
+      kind: standard
+      activation: gelu
+  layer_overrides:
+    0:
+      mlp:
+        kind: tied
+        activation: relu
+        match_tied_params: true
+    1:
+      mlp:
+        kind: tied
+        activation: relu
+        match_tied_params: true
+data:
+  task: chain_graph
+  num_entities: 600
+  n_chains: 200
+  word_size: 1
+  loss_last_word_only: true
+  seed: 42
+optim:
+  name: muon
+  lr: 0.001
+  matrix_lr: 0.02
+  momentum: 0.95
+  nesterov: true
+  weight_decay: 0.01
+  grad_clip: 1.0
+  role_weight_decay:
+    attn_ov: 0.5
+    mlp_asym: 0.5
+train:
+  num_epochs: 500
+  batch_size: 64
+  eval_every: 25
+  output_dir: runs/symformer_4l_gqa_rope_mhc

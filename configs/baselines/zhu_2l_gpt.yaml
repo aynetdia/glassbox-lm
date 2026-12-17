@@ -1,0 +1,38 @@
+name: zhu_2l_gpt
+model:
+  d_model: 256
+  n_layers: 2
+  max_seq_len: 16
+  pos_encoding: absolute
+  tie_word_embeddings: true
+  residual:
+    kind: standard
+  default_layer:
+    norm: layernorm
+    attention:
+      kind: mha
+      n_heads: 8
+      bias: false
+      dropout: 0.1
+      ov_mode: standard
+    mlp:
+      kind: standard
+      activation: gelu
+      bias: false
+      dropout: 0.1
+data:
+  task: reverse
+  num_entities: 800
+  word_size: 1
+  loss_last_word_only: true
+  seed: 42
+optim:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip: 1.0
+train:
+  num_epochs: 200
+  batch_size: 64
+  eval_every: 25
+  output_dir: runs/zhu_2l_gpt

@@ -1,0 +1,35 @@
+name: zhu_1l_attn_only
+model:
+  d_model: 256
+  n_layers: 1
+  max_seq_len: 16
+  pos_encoding: absolute
+  tie_word_embeddings: true
+  residual:
+    kind: standard
+  default_layer:
+    norm: layernorm
+    attention:
+      kind: mha
+      n_heads: 8
+      bias: false
+      dropout: 0.0
+      ov_mode: standard
+    mlp:
+      kind: none
+data:
+  task: reverse
+  num_entities: 800
+  word_size: 1
+  loss_last_word_only: true
+  seed: 42
+optim:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip: 1.0
+train:
+  num_epochs: 500
+  batch_size: 64
+  eval_every: 25
+  output_dir: runs/zhu_1l_attn_only
