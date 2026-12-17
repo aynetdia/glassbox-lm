@@ -1,6 +1,6 @@
 # glassbox-lm
 
-A transparent, barebones PyTorch Transformer library for investigating where and how language models store factual relationships, with a focus on architectural symmetry, knowledge storage/manipulation ([Allen-Zhu & Li, 2023a](https://arxiv.org/abs/2309.14316); [2023b](https://arxiv.org/abs/2309.14402)), and the reversal curse ([Zhu et al., 2024](https://arxiv.org/abs/2405.04669)).
+A transparent, barebones PyTorch Transformer library for investigating where and how language models store factual relationships, with a focus on the reversal curse ([Berglund et al., 2023](https://arxiv.org/abs/2309.12288)) and architectural symmetry ([Zhu et al., 2024](https://arxiv.org/abs/2405.04669)).
 
 ## Design Philosophy
 
